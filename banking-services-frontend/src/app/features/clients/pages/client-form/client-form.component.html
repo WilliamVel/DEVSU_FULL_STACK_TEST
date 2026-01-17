@@ -1,0 +1,142 @@
+<div class="page-header">
+  <h2>{{ isEditMode ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+  <a routerLink="/clients" class="btn btn-secondary">← Volver</a>
+</div>
+
+<div class="page-content">
+  @if (loading) {
+    <div class="loading-container">
+      <span class="loading-spinner"></span>
+      <span>Cargando datos del cliente...</span>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="client-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="name">Nombre *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-control"
+            [class.error]="isFieldInvalid('name')"
+            placeholder="Ingrese el nombre completo"
+          />
+          @if (isFieldInvalid('name')) {
+            <span class="form-error">{{ getFieldError('name') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="identification">Identificación *</label>
+          <input
+            type="text"
+            id="identification"
+            formControlName="identification"
+            class="form-control"
+            [class.error]="isFieldInvalid('identification')"
+            placeholder="Ingrese el número de identificación"
+          />
+          @if (isFieldInvalid('identification')) {
+            <span class="form-error">{{ getFieldError('identification') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="gender">Género *</label>
+          <select
+            id="gender"
+            formControlName="gender"
+            class="form-control"
+            [class.error]="isFieldInvalid('gender')"
+          >
+            <option value="">Seleccione género</option>
+            @for (gender of genders; track gender.value) {
+              <option [value]="gender.value">{{ gender.label }}</option>
+            }
+          </select>
+          @if (isFieldInvalid('gender')) {
+            <span class="form-error">{{ getFieldError('gender') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="age">Edad *</label>
+          <input
+            type="number"
+            id="age"
+            formControlName="age"
+            class="form-control"
+            [class.error]="isFieldInvalid('age')"
+            placeholder="Ingrese la edad"
+            min="0"
+            max="150"
+          />
+          @if (isFieldInvalid('age')) {
+            <span class="form-error">{{ getFieldError('age') }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="address">Dirección</label>
+          <input
+            type="text"
+            id="address"
+            formControlName="address"
+            class="form-control"
+            [class.error]="isFieldInvalid('address')"
+            placeholder="Ingrese la dirección"
+          />
+          @if (isFieldInvalid('address')) {
+            <span class="form-error">{{ getFieldError('address') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Teléfono</label>
+          <input
+            type="text"
+            id="phone"
+            formControlName="phone"
+            class="form-control"
+            placeholder="Ingrese el número de teléfono"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="password">
+            Contraseña {{ isEditMode ? '(dejar vacío para mantener la actual)' : '*' }}
+          </label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-control"
+            [class.error]="isFieldInvalid('password')"
+            placeholder="Ingrese la contraseña"
+          />
+          @if (isFieldInvalid('password')) {
+            <span class="form-error">{{ getFieldError('password') }}</span>
+          }
+        </div>
+        <div class="form-group"></div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/clients" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          @if (submitting) {
+            <span class="loading-spinner-sm"></span>
+          }
+          {{ isEditMode ? 'Actualizar' : 'Crear' }} Cliente
+        </button>
+      </div>
+    </form>
+  }
+</div>

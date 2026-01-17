@@ -1,0 +1,61 @@
+<div class="table-container">
+  @if (loading) {
+    <div class="table-loading">
+      <span class="loading-spinner"></span>
+      <span>Cargando datos...</span>
+    </div>
+  }
+
+  <table class="table">
+    <thead>
+      <tr>
+        @for (column of columns; track column.key) {
+          <th [style.width]="column.width">{{ column.label }}</th>
+        }
+        @if (actions.length > 0) {
+          <th class="actions-column">Acciones</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (data.length === 0 && !loading) {
+        <tr>
+          <td [attr.colspan]="columns.length + (actions.length > 0 ? 1 : 0)" class="empty-message">
+            {{ emptyMessage }}
+          </td>
+        </tr>
+      }
+      @for (item of data; track $index) {
+        <tr>
+          @for (column of columns; track column.key) {
+            <td>
+              @if (column.type === 'boolean') {
+                <span class="badge" [class.badge-success]="getValue(item, column) === 'Sí'" [class.badge-danger]="getValue(item, column) === 'No'">
+                  {{ getValue(item, column) }}
+                </span>
+              } @else {
+                {{ getValue(item, column) }}
+              }
+            </td>
+          }
+          @if (actions.length > 0) {
+            <td class="actions-cell">
+              @for (action of actions; track action.action) {
+                <button
+                  type="button"
+                  class="btn btn-sm {{ action.class || 'btn-secondary' }}"
+                  (click)="onActionClick(action.action, item)"
+                >
+                  @if (action.icon) {
+                    <span class="action-icon">{{ action.icon }}</span>
+                  }
+                  {{ action.label }}
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

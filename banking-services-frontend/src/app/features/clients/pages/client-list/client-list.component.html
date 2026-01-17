@@ -1,0 +1,26 @@
+<div class="page-header">
+  <h2>Clientes</h2>
+  <a routerLink="create" class="btn btn-primary">+ Nuevo Cliente</a>
+</div>
+
+<div class="page-content">
+  <app-table
+    [columns]="columns"
+    [data]="clients"
+    [actions]="actions"
+    [loading]="loading"
+    emptyMessage="No hay clientes disponibles. ¡Crea tu primer cliente!"
+    (actionClick)="onTableAction($event)"
+  ></app-table>
+</div>
+
+<app-confirm-dialog
+  [isOpen]="showDeleteConfirm"
+  title="Eliminar Cliente"
+  [message]="'¿Estás seguro de que deseas eliminar a ' + (clientToDelete?.name || 'este cliente') + '? Esta acción no se puede deshacer.'"
+  confirmText="Eliminar"
+  cancelText="Cancelar"
+  [loading]="deleting"
+  (confirmed)="deleteClient()"
+  (cancelled)="cancelDelete()"
+></app-confirm-dialog>

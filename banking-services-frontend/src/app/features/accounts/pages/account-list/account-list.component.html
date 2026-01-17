@@ -1,0 +1,33 @@
+<div class="account-list">
+  <div class="page-header">
+    <h2>Cuentas</h2>
+    <a routerLink="create" class="btn btn-primary">+ Nueva Cuenta</a>
+  </div>
+
+  <div class="page-content">
+    @if (loading) {
+      <div class="loading">Cargando Cuentas...</div>
+    } @else {
+      <app-table
+        [data]="accounts"
+        [columns]="columns"
+        [actions]="actions"
+        (actionClick)="onTableAction($event)"
+        emptyMessage="No hay cuentas disponibles"
+      />
+    }
+  </div>
+
+  @if (showDeleteConfirm && accountToDelete) {
+    <app-confirm-dialog
+      [isOpen]="showDeleteConfirm"
+      title="Eliminar Cuenta"
+      [message]="'¿Estás seguro de que deseas eliminar la cuenta ' + accountToDelete.number + '?'"
+      confirmText="Eliminar"
+      cancelText="Cancelar"
+      [loading]="deleting"
+      (confirmed)="deleteAccount()"
+      (cancelled)="cancelDelete()"
+    />
+  }
+</div>

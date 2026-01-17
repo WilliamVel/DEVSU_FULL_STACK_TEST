@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+dist/
+.angular/
+
+# Build outputs
+*.d.ts
+coverage/
+
+# Generated files
+**/generated/**
+**/*.generated.*
+
+# Package files
+package-lock.json
+yarn.lock

@@ -1,0 +1,48 @@
+<div class="movement-list">
+  <div class="page-header">
+    <h2>Movimientos</h2>
+    <a routerLink="create" class="btn btn-primary">+ Nueva Transacción</a>
+  </div>
+
+  <div class="page-content">
+    @if (loading) {
+      <div class="loading">Cargando movimientos...</div>
+    } @else if (movements.length === 0) {
+      <div class="empty-state">
+        <p>No se encontraron movimientos</p>
+        <a routerLink="create" class="btn btn-primary">Crear tu primera transacción</a>
+      </div>
+    } @else {
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cuenta</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (movement of movements; track movement.id) {
+              <tr>
+                <td>{{ formatDate(movement.date) }}</td>
+                <td>{{ movement.accountNumber }}</td>
+                <td>
+                  <span class="type-badge" [class]="getMovementTypeClass(movement.movementType)">
+                    {{ getMovementTypeLabel(movement.movementType) }}
+                  </span>
+                </td>
+                <td [class]="getAmountClass(movement.movementType)">
+                  {{ getAmountDisplay(movement) }}
+                </td>
+                <td class="balance">{{ formatCurrency(movement.balance) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

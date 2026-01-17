@@ -1,0 +1,9 @@
+<div class="alert-container">
+  @for (alert of alerts$ | async; track trackById($index, alert)) {
+    <div class="alert alert-{{ alert.type }}" role="alert">
+      <span class="alert-icon">{{ getIcon(alert.type) }}</span>
+      <span class="alert-message">{{ alert.message }}</span>
+      <button type="button" class="alert-close" (click)="remove(alert.id)">✕</button>
+    </div>
+  }
+</div>

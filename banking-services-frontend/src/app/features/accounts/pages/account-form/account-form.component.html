@@ -1,0 +1,95 @@
+<div class="account-form">
+  <div class="page-header">
+    <h2>{{ isEditMode ? 'Editar Cuenta' : 'Nueva Cuenta' }}</h2>
+    <a routerLink="/accounts" class="btn btn-secondary">Regresar</a>
+  </div>
+
+  <div class="page-content">
+    @if (loading) {
+      <div class="loading">Cargando datos de la cuenta...</div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="number">Número de Cuenta <span class="required">*</span></label>
+            <input
+              type="text"
+              id="number"
+              formControlName="number"
+              [class.invalid]="numberControl?.invalid && numberControl?.touched"
+              placeholder="Ingrese el número de cuenta"
+            />
+            @if (numberControl?.invalid && numberControl?.touched) {
+              <span class="error-message">{{ numberControl | controlError:'Numero de cuenta' }}</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="type">Tipo de Cuenta <span class="required">*</span></label>
+            <select
+              id="type"
+              formControlName="type"
+              [class.invalid]="typeControl?.invalid && typeControl?.touched"
+            >
+              <option value="">Seleccione el tipo de cuenta</option>
+              @for (type of accountTypes; track type.value) {
+                <option [value]="type.value">{{ type.label }}</option>
+              }
+            </select>
+            @if (typeControl?.invalid && typeControl?.touched) {
+              <span class="error-message">{{ typeControl | controlError:'Tipo de cuenta' }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="initialBalance">Saldo Inicial <span class="required">*</span></label>
+            <input
+              type="number"
+              id="initialBalance"
+              formControlName="initialBalance"
+              [class.invalid]="initialBalanceControl?.invalid && initialBalanceControl?.touched"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+            />
+            @if (initialBalanceControl?.invalid && initialBalanceControl?.touched) {
+              <span class="error-message">{{ initialBalanceControl | controlError:'Saldo inicial' }}</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="clientId">Cliente <span class="required">*</span></label>
+            <select
+              id="clientId"
+              formControlName="clientId"
+              [class.invalid]="clientIdControl?.invalid && clientIdControl?.touched"
+            >
+              <option [ngValue]="">
+                {{ loadingClients ? 'Cargando clientes...' : 'Seleccione un cliente' }}
+              </option>
+              @for (client of clients; track client.id) {
+                <option [ngValue]="client.id">{{ client.name }} ({{ client.identification }})</option>
+              }
+            </select>
+            @if (clientIdControl?.invalid && clientIdControl?.touched) {
+              <span class="error-message">{{ clientIdControl | controlError:'Cliente' }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="submitting"
+          >
+            {{ submitting ? 'Guardando...' : (isEditMode ? 'Actualizar Cuenta' : 'Crear Cuenta') }}
+          </button>
+          <a routerLink="/accounts" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </form>
+    }
+  </div>
+</div>

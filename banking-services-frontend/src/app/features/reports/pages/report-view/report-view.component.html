@@ -1,0 +1,134 @@
+<div class="report-view">
+  <div class="page-header">
+    <h2>Estado de Cuenta</h2>
+    @if (reportData.length > 0) {
+      <button
+        class="btn btn-success"
+        (click)="onDownloadPdf()"
+        [disabled]="downloadingPdf"
+      >
+        {{ downloadingPdf ? 'Descargando...' : 'Descargar PDF' }}
+      </button>
+    }
+  </div>
+
+  <div class="filters-section">
+    <form [formGroup]="filterForm" (ngSubmit)="onSearch()" class="filters-form">
+      <div class="filter-group">
+        <label for="clientId">Cliente <span class="required">*</span></label>
+        <select
+          id="clientId"
+          formControlName="clientId"
+          [class.invalid]="isFieldInvalid('clientId')"
+        >
+          <option [ngValue]="null">
+            {{ loadingClients ? 'Cargando clientes...' : 'Seleccione un cliente' }}
+          </option>
+          @for (client of clients; track client.id) {
+            <option [ngValue]="client.id">{{ client.name }} ({{ client.identification }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="startDate">Fecha Inicio <span class="required">*</span></label>
+        <input
+          type="date"
+          id="startDate"
+          formControlName="startDate"
+          [class.invalid]="isFieldInvalid('startDate')"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label for="endDate">Fecha Fin <span class="required">*</span></label>
+        <input
+          type="date"
+          id="endDate"
+          formControlName="endDate"
+          [class.invalid]="isFieldInvalid('endDate')"
+        />
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          {{ loading ? 'Generando...' : 'Generar Reporte' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onClear()">
+          Limpiar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="page-content">
+    @if (loading) {
+      <div class="loading">Generando reporte...</div>
+    } @else if (!hasSearched) {
+      <div class="empty-state">
+        <p>Seleccione un cliente y un rango de fechas para generar el estado de cuenta</p>
+      </div>
+    } @else if (reportData.length === 0) {
+      <div class="empty-state">
+        <p>No se encontraron movimientos para los criterios seleccionados</p>
+      </div>
+    } @else {
+      <div class="report-header">
+        <h3>Estado de cuenta de: {{ selectedClientName }}</h3>
+        <p class="date-range">
+          {{ filterForm.get('startDate')?.value }} al {{ filterForm.get('endDate')?.value }}
+        </p>
+      </div>
+
+      <div class="summary-cards">
+        <div class="summary-card credits">
+          <span class="label">Total Créditos</span>
+          <span class="value">{{ formatCurrency(getTotalCredits()) }}</span>
+        </div>
+        <div class="summary-card debits">
+          <span class="label">Total Débitos</span>
+          <span class="value">{{ formatCurrency(getTotalDebits()) }}</span>
+        </div>
+        <div class="summary-card net" [class.positive]="getNetMovement() >= 0" [class.negative]="getNetMovement() < 0">
+          <span class="label">Movimiento Neto</span>
+          <span class="value">{{ formatCurrency(getNetMovement()) }}</span>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cuenta</th>
+              <th>Tipo</th>
+              <th>Saldo Inicial</th>
+              <th>Movimiento</th>
+              <th>Saldo Disponible</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of reportData; track $index) {
+              <tr>
+                <td>{{ formatDate(row.date) }}</td>
+                <td>{{ row.accountNumber }}</td>
+                <td>{{ getAccountTypeLabel(row.type) }}</td>
+                <td>{{ formatCurrency(row.initialBalance) }}</td>
+                <td [class.positive]="row.movement > 0" [class.negative]="row.movement < 0">
+                  {{ row.movement > 0 ? '+' : '' }}{{ formatCurrency(row.movement) }}
+                </td>
+                <td class="balance">{{ formatCurrency(row.availableBalance) }}</td>
+                <td>
+                  <span class="status-badge" [class.active]="row.status" [class.inactive]="!row.status">
+                    {{ row.status ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
