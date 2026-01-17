@@ -1,0 +1,358 @@
+{
+  "info": {
+    "_postman_id": "banco-api-collection",
+    "name": "Banking Services API",
+    "description": "API REST for banking management with clients, accounts, and movements",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Clients",
+      "description": "Client management endpoints",
+      "item": [
+        {
+          "name": "Create Client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Juan Perez\",\n  \"gender\": \"M\",\n  \"age\": 30,\n  \"identification\": \"1234567890\",\n  \"address\": \"Av. Principal 123\",\n  \"phone\": \"0999999999\",\n  \"password\": \"1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": ["{{baseUrl}}"],
+              "path": ["clientes"]
+            },
+            "description": "Creates a new client with the provided information"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": ["{{baseUrl}}"],
+              "path": ["clientes"]
+            },
+            "description": "Returns a list of all clients"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["clientes", "1"]
+            },
+            "description": "Returns a client by their ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Juan Perez Updated\",\n  \"gender\": \"M\",\n  \"age\": 31,\n  \"identification\": \"1234567890\",\n  \"address\": \"Av. Secundaria 456\",\n  \"phone\": \"0988888888\",\n  \"password\": \"5678\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["clientes", "1"]
+            },
+            "description": "Updates an existing client"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["clientes", "1"]
+            },
+            "description": "Soft deletes a client by setting status to false"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "description": "Account management endpoints",
+      "item": [
+        {
+          "name": "Create Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"478758\",\n  \"type\": \"AHORRO\",\n  \"initialBalance\": 2000.00,\n  \"clientId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cuentas",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuentas"]
+            },
+            "description": "Creates a new bank account for a client. Type can be AHORRO or CORRIENTE"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuentas",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuentas"]
+            },
+            "description": "Returns a list of all accounts"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Account by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuentas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuentas", "1"]
+            },
+            "description": "Returns an account by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Account",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"478758\",\n  \"type\": \"CORRIENTE\",\n  \"initialBalance\": 3000.00,\n  \"clientId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cuentas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuentas", "1"]
+            },
+            "description": "Updates an existing account"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuentas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["cuentas", "1"]
+            },
+            "description": "Soft deletes an account by setting status to false"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Movements",
+      "description": "Transaction management endpoints",
+      "item": [
+        {
+          "name": "Create Credit Movement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": 1,\n  \"movementType\": \"CREDITO\",\n  \"amount\": 500.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos"]
+            },
+            "description": "Creates a credit transaction (deposit) on an account"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Debit Movement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": 1,\n  \"movementType\": \"DEBITO\",\n  \"amount\": 200.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos"]
+            },
+            "description": "Creates a debit transaction (withdrawal) on an account. Subject to balance validation and daily limit of $1000"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos"]
+            },
+            "description": "Returns a list of all movements"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Movement by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos", "1"]
+            },
+            "description": "Returns a movement by its ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "description": "Account statement reports endpoints",
+      "item": [
+        {
+          "name": "Get Account Statement (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes?clienteId=1&fechaInicio=2024-01-01&fechaFin=2024-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["reportes"],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "1",
+                  "description": "Client ID"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "2024-01-01",
+                  "description": "Start date (YYYY-MM-DD)"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2024-12-31",
+                  "description": "End date (YYYY-MM-DD)"
+                }
+              ]
+            },
+            "description": "Returns account statement with all movements for a client within a date range in JSON format"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Account Statement (PDF)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes?clienteId=1&fechaInicio=2024-01-01&fechaFin=2024-12-31&formato=pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["reportes"],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "1",
+                  "description": "Client ID"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "2024-01-01",
+                  "description": "Start date (YYYY-MM-DD)"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2024-12-31",
+                  "description": "End date (YYYY-MM-DD)"
+                },
+                {
+                  "key": "formato",
+                  "value": "pdf",
+                  "description": "Output format (pdf for Base64 encoded PDF)"
+                }
+              ]
+            },
+            "description": "Returns account statement as Base64 encoded PDF"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

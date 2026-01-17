@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: banco_postgres
+    environment:
+      POSTGRES_DB: banco_db
+      POSTGRES_USER: banco_user
+      POSTGRES_PASSWORD: banco_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./BaseDatos.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - banco_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banco_user -d banco_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend - Spring Boot
+  banco-api:
+    build:
+      context: ./ms_banking_services
+      dockerfile: Dockerfile
+    container_name: banco_api
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/banco_db
+      SPRING_DATASOURCE_USERNAME: banco_user
+      SPRING_DATASOURCE_PASSWORD: banco_pass
+    networks:
+      - banco_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Frontend - Angular with Nginx
+  banco-frontend:
+    build:
+      context: ./banking-services-frontend
+      dockerfile: Dockerfile
+    container_name: banco_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - banco-api
+    networks:
+      - banco_network
+
+volumes:
+  postgres_data:
+
+networks:
+  banco_network:
+    driver: bridge
