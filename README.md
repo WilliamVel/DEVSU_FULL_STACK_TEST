@@ -1,4 +1,4 @@
-# Devsu Test Full Stack
+# Banking test
 
 Aplicación web para gestión de clientes, cuentas bancarias y movimientos. Incluye generación de reportes en PDF.
 
